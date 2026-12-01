@@ -98,3 +98,6 @@ Initial resease!
 ## Version v11
 - Install and update Panthera Editor from the Defold Editor directly
 - Launch Panthera Editor from Defold; it no longer has to be running before you use the editor scripts
+
+## Version v12
+- Use `go.set` for label text instead of the deprecated `label.set_text`
