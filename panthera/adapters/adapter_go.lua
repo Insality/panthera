@@ -149,7 +149,7 @@ local function trigger_animation_key(node, property_id, value)
 	local defold_property_id = PROPERTY_TO_TRIGGER_PROPERTY[property_id]
 
 	if defold_property_id == "text" then
-		label.set_text(node, value)
+		go.set(node, "text", value)
 	end
 	if defold_property_id == "texture" then
 		local texture_name = value

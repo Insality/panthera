@@ -123,12 +123,17 @@ return function()
 
 			-- A label commits its text on the next frame, so the call itself is what is checked
 			local written = {}
-			mock.mock(label)
-			label.set_text.replace(function(url, text) written[#written + 1] = { url = url, text = text } end)
+			local go_set = go.set
+			go.set = function(url, property, value, ...)
+				if property == "text" then
+					written[#written + 1] = { url = url, text = value }
+				end
+				return go_set(url, property, value, ...)
+			end
 
 			panthera.set_time(state, "run", 0)
 			panthera.set_time(state, "run", 1)
-			mock.unmock(label)
+			go.set = go_set
 
 			assert(utils.near(go.get(label_url, "color.w"), 0), "the label faded out, got " .. tostring(go.get(label_url, "color.w")))
 			assert(utils.near(go.get(label_url, "outline.w"), 0), "the outline faded out")
